@@ -101,6 +101,6 @@ These apply only to a machine learning project:
 - Write a README like a GitHub front page: a centered title, a one-line summary, badges, and a short feature list, then install and usage steps in the order users run them.
 - Keep it short: command blocks with a line or two each. Leave out project layout, detailed settings tables, collapsible blocks, and any explanation a user does not need to run the project, and leave values to the config file.
 - Do not reference local files that readers do not have.
-- End with numbered references in paper style: authors, title, venue, and year, with code or data links.
+- Link to relevant upstream projects, documentation, or datasets where readers need them. Use a short Credits section for acknowledgments when needed.
 - Divide a dataset README into layout, a class table, and how to rebuild the data.
 - Keep a project's agent instruction file in step with the current code, as a short list per module.

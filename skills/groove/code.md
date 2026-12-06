@@ -21,8 +21,7 @@ The user's request and the project's own conventions come before this page. A ne
       print_stats(stats)
   ```
 
-- Divide folders and files along clear boundaries, so each one's role is evident from where it sits. Move code the main program does not use, such as one-off tools, into a separate scripts folder.
-- Make broad coordinated changes when the structural benefit justifies them.
+- Move code the main program does not use, such as one-off tools, into a separate scripts folder.
 - Keep behavior, including one-use behavior, with the data, class, or lifecycle that owns it. Avoid routing unrelated concerns through shared config, metadata, or distant utilities.
 - Keep functions and methods in the order a reader encounters them during execution, with similar ones next to each other.
 - Group many functions that share state into a class, and split a long method into one method per step.
@@ -33,7 +32,6 @@ The user's request and the project's own conventions come before this page. A ne
 
 - Start function names with a verb that says what the function does. Match paired names, such as `write_split_csv` and `read_split_csv`, and give a family one prefix, such as `apply_gamma` and `apply_blur`.
 - Keep local variable names short and conventional, such as `cfg`, `vol`, `idx`, and `img`. Keep descriptive names for public APIs and domain concepts.
-- Use singular and plural names consistently, such as `prob` for one value and `probs` for a collection.
 - Prefer short noun filenames without redundant type prefixes or names that look like duplicates.
 - Where the language makes them optional, write no type hints or type aliases.
 - Comment rarely: only a why the code cannot show, in one line. Write no file-top docstrings or comments that restate the code, and leave no commented-out code or placeholder TODOs. When refactoring, also delete existing comments and docstrings that restate the code; if code reads a docstring, such as `__doc__` for CLI help, move its text to that use.
@@ -83,7 +81,6 @@ When the user asks to clean up code file by file:
 - Write one test file per source module, with shared helpers in one file.
 - Prefer one strong test to several weak ones. Delete tests that overlap others or no longer guard anything.
 - Keep check and timing runs minimal: one warmup and one or two measured runs, or the fewest steps that show the failure. Say the expected duration before a run longer than a few minutes.
-- Stop checking once the evidence is enough for what you claim.
 
 ## Machine Learning
 
@@ -103,4 +100,4 @@ These apply only to a machine learning project:
 - Do not reference local files that readers do not have.
 - Link to relevant upstream projects, documentation, or datasets where readers need them. Use a short Credits section for acknowledgments when needed.
 - Divide a dataset README into layout, a class table, and how to rebuild the data.
-- Keep a project's agent instruction file in step with the current code, as a short list per module.
+- Write a project's agent instruction file as a short list per module.

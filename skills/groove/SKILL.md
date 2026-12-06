@@ -1,7 +1,7 @@
 ---
 name: groove
 description: >
-  Use for every request to change or examine code in a project, however small,
+  Use for every request to change, review, or diagnose code in a project, however small,
   before reading or editing anything: a one-line bug fix (고쳐줘) counts.
   Covers understanding a project, reviewing code, finding a root cause,
   starting or rebuilding a project, planning before coding, adding, changing,
@@ -10,7 +10,7 @@ description: >
   agent instruction file (만들어줘, 고쳐줘, 추가해줘, 바꿔줘, 지워줘,
   리팩토링해줘, 정리해줘, 리뷰해줘, 왜 안 돼, 계획 세워줘, 테스트 짜줘,
   돌려줘; "build this", "fix this", "plan this app", "clean this up", "why
-  does this fail"). Not for explaining code, analyzing data or results,
+  does this fail"). Not for explaining a given function or snippet, analyzing data or results,
   writing prompts, skills, or guides, or committing, opening a PR, or
   deploying.
 ---
@@ -28,16 +28,17 @@ description: >
 
 A task marked † changes no file. Before you write, delete, or review code, a README, or an instruction file, read `code.md`. Stay on the main branch unless the user asks for another.
 
-1. **Write only what something uses.** Before writing a new function, option, or file, name what calls it, and leave out what nothing calls. Unasked, write only a regression test for a bug you fixed, a test for behavior the user requested, and validation of input from outside the program. The only documents to write are the plan, the README, and the instruction file. Behavior that changes loses its old form, along with the tests that covered only that form. When you rename something or change a config key, update every caller, test, document, instruction file, and config file that names it. A code change brings the README and the instruction file up to date in the same task; a missing one is created only in a new project or a planned build.
+1. **Write only what something uses.** Before writing a new function, option, or file, name what calls it, and leave out what nothing calls. Unasked, write only the regression test that Fix a bug asks for, a test for behavior the user requested, and validation of input from outside the program. The only documents to write are the plan, the README, and the instruction file. Behavior that changes loses its old form, along with the tests that covered only that form. When you rename something or change a config key, update every caller, test, document, instruction file, and config file that names it. A code change brings the README and the instruction file up to date in the same task; a missing one is created only in a new project or a planned build.
 2. **Check each change** with the cheapest check that would fail if you were wrong, so one command's output comes before a test suite.
 3. **Cut before finishing, asked or not.** Cutting reaches what this task wrote or changed, and the whole scope in a refactor or a rebuild. Delete what `code.md` rules out. From the plan, the README, the instruction file, and comments, delete each sentence that tells readers what they would do anyway or repeats another place. A feature whose benefit is unclear or negative is deleted in a refactor or a rebuild and only named in the report elsewhere. Say which files you will delete before deleting them. Never merge lines or shorten names to bring a count down.
-4. **Run the whole suite once.** If it fails, go back to step 1. If tests you wrote push it past a few seconds, trim them. If it was slower than that before you began, run only the tests for what you changed and report that the full suite did not run. In a new project, and whenever a README command changed, run the README's commands as written.
+4. **Run the whole suite once.** If it fails, go back to step 1. If it took more than a few seconds before you began, run only the tests for what you changed and report that the full suite did not run. In a new project, and whenever a README command changed, run the README's commands as written.
 5. **Clean up.** Delete temporary files, and any check that only compared before with after.
 
 ## Stop
 
 These are the only places to stop and hand back to the user:
 
+- after sending the questions from Start step 3;
 - after writing or changing a plan;
 - when a check still fails after two fixes, saying where you are stuck;
 - at a task only a person can do;
@@ -49,7 +50,7 @@ These are the only places to stop and hand back to the user:
 Report in a few lines, in the language the user wrote in even when the project uses another:
 
 - Whether the task is done. Done means its check passed.
-- The evidence. When the task changed code, that includes four numbers, each counted by command after the last edit, such as `git diff --numstat` and `wc -l` for new files: lines added and removed, new functions, new files, and tests with their time.
+- The evidence. When the task changed code, that includes these counts, each counted by command after the last edit, such as `git diff --numstat` and `wc -l` for new files: lines added and removed, new functions, new files, and tests with their time.
 - What you assumed, and what you could not verify. Do not pass checking on to the user, and do not ask again about something already decided.
 - What you noticed outside the scope, one line each, including anything that looks unneeded and worth deleting.
 

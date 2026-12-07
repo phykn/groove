@@ -34,6 +34,7 @@ The user's request and the project's own conventions come before this page. A ne
 - Keep local variable names short and conventional, such as `cfg`, `vol`, `idx`, and `img`. Keep descriptive names for public APIs and domain concepts.
 - Prefer short noun filenames without redundant type prefixes or names that look like duplicates.
 - Where the language makes them optional, write no type hints or type aliases.
+- Write all text inside code in English: comments, messages, logs, and CLI help.
 - Comment rarely: only a why the code cannot show, in one line. Write no file-top docstrings or comments that restate the code, and leave no commented-out code or placeholder TODOs. When refactoring, also delete existing comments and docstrings that restate the code; if code reads a docstring, such as `__doc__` for CLI help, move its text to that use.
 
 ## Fixes And Error Handling
